@@ -25,7 +25,17 @@ Where it goes:
 
 Requires OpenCode V2 (tested on 2.6.4).
 
-Copy the plugin folder into a plugins directory that OpenCode loads automatically:
+**Option 1 — from GitHub, in `opencode.json`:** add the repository to `plugins`. OpenCode installs it at startup and checks it for updates:
+
+```jsonc
+{
+  "plugins": ["github:insign/opencode-compaction-reminder"]
+}
+```
+
+Or from the command line: `opencode plugin add github:insign/opencode-compaction-reminder`.
+
+**Option 2 — local copy:** clone the folder into a plugins directory that OpenCode loads automatically:
 
 ```sh
 # for every project (global)
@@ -61,3 +71,7 @@ The trigger point is the `ratio` option (default `0.95`, any value above 0 and u
 - OpenCode 2.6.4 gives server plugins no way to read the merged config, so the plugin reads the config files itself. If OpenCode changes its layer order, the plugin may follow a different `buffer` than OpenCode does.
 - The size is partly an estimate, so the reminder may arrive slightly early or late, especially for non-Latin text.
 - If the measurement fails, the plugin skips the reminder and logs one warning.
+
+## License
+
+[MIT](LICENSE)

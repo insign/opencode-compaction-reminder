@@ -2,5 +2,8 @@
   "name": "opencode-compaction-reminder",
   "private": true,
   "type": "module",
-  "exports": { ".": "./index.ts" }
+  "exports": {
+    ".": "./index.ts"
+  },
+  "license": "MIT"
 }
