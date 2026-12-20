@@ -25,7 +25,17 @@ Where it goes:
 
 Requires OpenCode V2 (tested on 2.6.4).
 
-**Option 1 — from GitHub, in `opencode.json`:** add the repository to `plugins`. OpenCode installs it at startup and checks it for updates:
+**Option 1 — from npm, in `opencode.json`:** add the package name to `plugins`. OpenCode installs it at startup:
+
+```jsonc
+{
+  "plugins": ["opencode-compaction-reminder"]
+}
+```
+
+Or: `opencode plugin add opencode-compaction-reminder`.
+
+**Option 2 — from GitHub, in `opencode.json`:** add the repository to `plugins`. OpenCode installs it at startup and checks it for updates:
 
 ```jsonc
 {
@@ -35,7 +45,7 @@ Requires OpenCode V2 (tested on 2.6.4).
 
 Or from the command line: `opencode plugin add github:insign/opencode-compaction-reminder`.
 
-**Option 2 — local copy:** clone the folder into a plugins directory that OpenCode loads automatically:
+**Option 3 — local copy:** clone the folder into a plugins directory that OpenCode loads automatically:
 
 ```sh
 # for every project (global)

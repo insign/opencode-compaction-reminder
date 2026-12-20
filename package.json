@@ -1,9 +1,14 @@
 {
   "name": "opencode-compaction-reminder",
-  "private": true,
+  "version": "1.0.0",
+  "description": "OpenCode V2 plugin: hidden reminder to the model when auto-compaction is near",
+  "license": "MIT",
   "type": "module",
-  "exports": {
-    ".": "./index.ts"
-  },
-  "license": "MIT"
+  "exports": { ".": "./index.ts" },
+  "files": ["index.ts", "README.md", "LICENSE"],
+  "dependencies": { "@opencode/plugin": "^2.2.5" },
+  "keywords": ["opencode", "opencode-plugin", "compaction", "context"],
+  "repository": { "type": "git", "url": "git+https://github.com/insign/opencode-compaction-reminder.git" },
+  "homepage": "https://github.com/insign/opencode-compaction-reminder#readme",
+  "bugs": { "url": "https://github.com/insign/opencode-compaction-reminder/issues" }
 }
