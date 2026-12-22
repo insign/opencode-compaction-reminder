@@ -135,7 +135,13 @@ export default Plugin.define({
         if (used < ratio * threshold) return
         const pct = Math.round(100 * used / threshold)
         const left = Math.max(0, threshold - used)
-        const reminder = `<system-reminder>Context is at ~${pct}% of the auto-compaction threshold (${used} of ${threshold} tokens; ~${left} left). Automatic compaction will happen soon and older conversation will be replaced by a summary. Persist any important state now through your normal checkpoint mechanism and avoid starting large reads or outputs before it.</system-reminder>`
+        const reminder = `<system-reminder>
+Context is at ~${pct}% of the auto-compaction threshold (${used} of ${threshold} tokens; ~${left} left). This is an automatic status notice. The user did not write it, and it is not a reason to stop.
+
+What compaction is: between two steps of your turn, OpenCode replaces the older conversation with a summary, and you go on with the same task in the same session. Files, background commands and subagents are not affected. It needs nothing from you or the user. Ending your turn does not help it: the work just sits idle until the user writes again.
+
+What to do: if something important is not saved yet, save it once through your normal checkpoint mechanism. Then take the next step of your task as if this notice were not here. Do not end your turn, postpone work or cut it short because of compaction, do not announce it, and never ask the user to say "continue".
+</system-reminder>`
         const part = { type: "text" as const, text: reminder }
         const last = event.messages.at(-1)
         if (last?.role === "user") {

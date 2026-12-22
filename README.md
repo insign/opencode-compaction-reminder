@@ -2,7 +2,7 @@
 
 An [OpenCode](https://opencode.ai) V2 server plugin that warns the agent when automatic compaction is about to happen.
 
-When a session's context reaches **95% of the auto-compaction threshold**, the plugin adds a short hidden reminder to each request sent to the model. The agent then has a chance to save important state before older conversation is replaced by a summary. After a compaction, the reminder stops.
+When a session's context reaches **95% of the auto-compaction threshold**, the plugin adds a short hidden reminder to each request sent to the model. The agent then has a chance to save important state before older conversation is replaced by a summary. The reminder also explains what compaction is and tells the agent to keep working: compaction happens between two steps, so there is no reason to end the turn or to ask the user to say "continue". After a compaction, the reminder stops.
 
 ## The hidden message
 
@@ -12,7 +12,13 @@ When a session's context reaches **95% of the auto-compaction threshold**, the p
 This is the exact text the model receives (numbers vary per session):
 
 ```text
-<system-reminder>Context is at ~95% of the auto-compaction threshold (342000 of 360000 tokens; ~18000 left). Automatic compaction will happen soon and older conversation will be replaced by a summary. Persist any important state now through your normal checkpoint mechanism and avoid starting large reads or outputs before it.</system-reminder>
+<system-reminder>
+Context is at ~95% of the auto-compaction threshold (342000 of 360000 tokens; ~18000 left). This is an automatic status notice. The user did not write it, and it is not a reason to stop.
+
+What compaction is: between two steps of your turn, OpenCode replaces the older conversation with a summary, and you go on with the same task in the same session. Files, background commands and subagents are not affected. It needs nothing from you or the user. Ending your turn does not help it: the work just sits idle until the user writes again.
+
+What to do: if something important is not saved yet, save it once through your normal checkpoint mechanism. Then take the next step of your task as if this notice were not here. Do not end your turn, postpone work or cut it short because of compaction, do not announce it, and never ask the user to say "continue".
+</system-reminder>
 ```
 
 Where it goes:
